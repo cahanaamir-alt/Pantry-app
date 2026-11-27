@@ -194,26 +194,31 @@ body::before {
 /* ===== CONTENT ===== */
 .content { position: relative; z-index: 1; padding: 16px; padding-bottom: 100px; }
 
-/* ===== STATS BAR ===== */
-.stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
-.stat-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 12px; text-align: center;
+/* ===== TOOLBAR + FILTER CHIPS ===== */
+.toolbar { display: flex; gap: 8px; align-items: stretch; margin-bottom: 10px; }
+.toolbar .search-bar { flex: 1; min-width: 0; margin-bottom: 0; }
+.toolbar .search-bar input { min-width: 0; width: 100%; }
+.toolbar .icon-btn { width: 44px; height: auto; flex-shrink: 0; }
+.sort-select {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 12px;
+  color: var(--text); font-family: 'Heebo', sans-serif; font-size: 13px;
+  padding: 0 8px; flex-shrink: 0; cursor: pointer; max-width: 96px;
 }
-.stat-value { font-size: 24px; font-weight: 900; line-height: 1; margin-bottom: 4px; }
-.stat-label { font-size: 11px; color: var(--text-muted); }
-
-/* ===== ALERT BANNER ===== */
-.alert-banner {
-  background: linear-gradient(135deg, rgba(255,107,107,0.15), rgba(255,107,107,0.05));
-  border: 1px solid rgba(255,107,107,0.3); border-radius: var(--radius);
-  padding: 12px 16px; margin-bottom: 16px;
-  display: flex; align-items: center; gap: 10px; cursor: pointer;
+.filter-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  border: 1px solid transparent; border-radius: 14px; padding: 4px 10px;
+  font-family: 'Heebo', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer;
 }
-.alert-banner .alert-icon { font-size: 20px; }
-.alert-banner .alert-text { flex: 1; }
-.alert-banner .alert-title { font-size: 13px; font-weight: 700; color: var(--accent2); }
-.alert-banner .alert-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.chip.expired { background: rgba(255,107,107,0.15); color: var(--accent2); }
+.chip.soon { background: rgba(255,209,102,0.18); color: var(--accent3); }
+.chip.low { background: rgba(79,195,247,0.15); color: var(--fridge); }
+.chip.active { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
+.chip.zero { opacity: 0.45; cursor: default; }
+.chips-total { margin-inline-start: auto; font-size: 12px; color: var(--text-muted); }
+[data-theme="light"] .chip.expired, [data-theme="light"] .sub-expired { color: #c62828; }
+[data-theme="light"] .chip.soon, [data-theme="light"] .sub-soon { color: #8a5d00; }
+[data-theme="light"] .chip.low, [data-theme="light"] .sub-low { color: #0b6a99; }
 
 /* ===== SEARCH ===== */
 .search-bar {
@@ -292,6 +297,47 @@ body::before {
 .qty-btn:active { transform: scale(0.85); background: var(--accent); color: var(--bg); }
 .qty-val { font-size: 14px; font-weight: 700; min-width: 20px; text-align: center; }
 
+/* ===== ITEM LIST (compact rows) ===== */
+.items-list {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden; margin-bottom: 16px;
+}
+.item-row {
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+  border-bottom: 1px solid var(--border); cursor: pointer;
+  -webkit-user-select: none; user-select: none;
+}
+.item-row:last-child { border-bottom: none; }
+.item-row:active { background: var(--surface2); }
+.item-thumb {
+  width: 42px; height: 42px; border-radius: 12px; background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0; overflow: hidden; position: relative;
+}
+.item-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.item-row-main { flex: 1; min-width: 0; }
+.item-row .item-name { font-size: 14px; margin-bottom: 1px; }
+.item-sub { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item-row .qty-btn { width: 30px; height: 30px; }
+.sub-expired { color: var(--accent2); font-weight: 600; }
+.sub-soon { color: var(--accent3); font-weight: 600; }
+.sub-low { color: var(--fridge); font-weight: 600; }
+
+/* ===== COMPACT HEADER + EQUAL TABS ===== */
+.header { padding: 10px 16px 10px; }
+.header-top { margin-bottom: 10px; }
+.header-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.logo { font-size: 20px; white-space: nowrap; }
+.tabs { gap: 6px; overflow: visible; }
+.tab { flex: 1 1 0; min-width: 0; justify-content: center; padding: 7px 4px; white-space: nowrap; }
+@media (max-width: 430px) { .tab-emoji { display: none; } }
+.settings-link {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 10px;
+  color: var(--text); font-family: 'Heebo', sans-serif; font-size: 13px; font-weight: 600;
+  padding: 6px 12px; cursor: pointer;
+}
+.settings-link.danger { color: var(--accent2); }
+
 /* ===== SKELETON LOADING ===== */
 .skeleton {
   background: linear-gradient(90deg, var(--surface2) 25%, var(--border) 50%, var(--surface2) 75%);
@@ -310,31 +356,34 @@ body::before {
 .empty-state h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
 .empty-state p { font-size: 14px; line-height: 1.6; }
 
-/* ===== FAB ===== */
-.fab-container { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 200; display: flex; gap: 10px; }
-.fab {
-  background: linear-gradient(135deg, var(--accent), #00a085);
-  color: #0f1923; border: none; border-radius: 28px;
-  padding: 0 24px; height: 56px;
-  font-family: 'Heebo', sans-serif; font-size: 15px; font-weight: 700;
-  cursor: pointer; display: flex; align-items: center; gap: 10px;
-  box-shadow: 0 8px 24px rgba(0,201,167,0.4); transition: all 0.2s; white-space: nowrap;
+/* ===== ADD BUTTON + MENU ===== */
+.fab-add {
+  position: fixed; bottom: 24px; left: 20px; z-index: 200;
+  width: 60px; height: 60px; border-radius: 50%; border: none;
+  background: linear-gradient(135deg, var(--accent), #00a085); color: #0f1923;
+  font-size: 34px; font-weight: 500; line-height: 1; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 24px rgba(0,201,167,0.4); transition: transform 0.2s;
 }
-.fab:active { transform: scale(0.95); }
-.fab.secondary {
-  background: var(--surface2); color: var(--text);
-  border: 1px solid var(--border);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+.fab-add:active { transform: scale(0.94); }
+.fab-add.open { transform: rotate(45deg); }
+.add-menu-backdrop { display: none; position: fixed; inset: 0; z-index: 190; background: rgba(0,0,0,0.45); }
+.add-menu-backdrop.open { display: block; }
+.add-menu {
+  display: none; position: fixed; bottom: 96px; left: 20px; z-index: 200;
+  flex-direction: column; min-width: 210px; padding: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; box-shadow: var(--shadow);
 }
-.fab .fab-icon { font-size: 20px; }
-@media (max-width: 540px) {
-  .fab-container { left: 10px; right: 10px; transform: none; gap: 8px; }
-  .fab {
-    flex: 1 1 0; min-width: 0; height: 60px; padding: 0 4px;
-    flex-direction: column; justify-content: center; gap: 2px;
-    font-size: 12px; border-radius: 20px;
-  }
+.add-menu.open { display: flex; }
+.add-menu button {
+  display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 12px;
+  background: none; border: none; border-radius: 10px; color: var(--text);
+  font-family: 'Heebo', sans-serif; font-size: 15px; font-weight: 600;
+  text-align: right; cursor: pointer;
 }
+.add-menu button:active { background: var(--surface2); }
+.add-menu button span { font-size: 20px; width: 26px; text-align: center; }
 
 /* ===== OVERLAY / SHEET ===== */
 .overlay {
@@ -610,6 +659,29 @@ body::before {
 .shopping-item-name { flex: 1; font-size: 14px; }
 .shopping-item-name.checked-text { text-decoration: line-through; color: var(--text-muted); }
 
+.shopping-add { display: flex; gap: 8px; margin-bottom: 10px; }
+.shopping-add .form-input { flex: 1; }
+.shopping-add button {
+  width: 48px; border-radius: 12px; border: none; flex-shrink: 0;
+  background: var(--accent); color: #0f1923;
+  font-size: 24px; font-weight: 700; cursor: pointer;
+}
+#shoppingContent { max-height: 46vh; overflow-y: auto; }
+.shopping-item-name { cursor: pointer; min-width: 0; }
+.shopping-item-note { font-size: 11px; color: var(--text-muted); }
+.shopping-qty { display: flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 14px; font-weight: 700; }
+.shopping-qty-btn {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text); font-size: 16px; line-height: 1; cursor: pointer;
+}
+.shopping-remove {
+  width: 28px; height: 28px; border: none; background: none; flex-shrink: 0;
+  color: var(--text-muted); font-size: 14px; cursor: pointer;
+}
+.shopping-remove-spacer { width: 28px; flex-shrink: 0; }
+.detail-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
 /* ===== SETTINGS ROW ===== */
 .settings-row {
   display: flex; justify-content: space-between; align-items: center;
@@ -740,7 +812,7 @@ body::before {
     <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.07 5.07 0 0 1-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
     כניסה עם Google
   </button>
-  <div style="margin-top:32px;color:var(--text-muted);font-size:12px;"><span id="loginVersion">v2.7</span> • הנתונים מאובטחים ומסונכרנים בענן ☁️</div>
+  <div style="margin-top:32px;color:var(--text-muted);font-size:12px;"><span id="loginVersion">v2.8</span> • הנתונים מאובטחים ומסונכרנים בענן ☁️</div>
 </div>
 
 <!-- ===== MAIN APP ===== -->
@@ -748,51 +820,72 @@ body::before {
 
 <div class="header">
   <div class="header-top">
-    <div class="logo">המזווה <span>שלי</span> <span class="version-badge" id="versionBadge" onclick="showWhatsNewManual()" title="מה חדש?">v2.7 ✨</span></div>
-    <span id="userGreeting" style="font-size:12px;color:var(--text-muted);margin-right:auto;margin-left:8px;"></span>
-    <span id="syncIndicator" class="sync-indicator" style="display:none"><span class="sync-dot" id="syncDot"></span><span id="syncLabel">מסונכרן</span></span>
+    <div class="header-brand">
+      <div class="logo">המזווה <span>שלי</span></div>
+      <span id="syncIndicator" class="sync-indicator" style="display:none"><span class="sync-dot" id="syncDot"></span><span id="syncLabel">מסונכרן</span></span>
+    </div>
     <div class="header-actions">
-      <button class="icon-btn" onclick="toggleTheme()" aria-label="החלף ערכת נושא" title="מצב בהיר/כהה">🌓</button>
-      <button class="icon-btn" onclick="showShoppingList()" aria-label="רשימת קניות" title="רשימת קניות">🛒</button>
+      <button class="icon-btn" onclick="showShoppingList()" aria-label="רשימת קניות" title="רשימת קניות">
+        🛒 <span class="badge" id="shoppingBadge" style="display:none">0</span>
+      </button>
       <button class="icon-btn" id="alertBtn" onclick="showAlerts()" aria-label="התראות" title="התראות">
         🔔 <span class="badge" id="alertBadge" style="display:none">0</span>
       </button>
-      <button class="icon-btn" onclick="openHousehold()" aria-label="משק בית" title="ניהול משק בית">🏠</button>
-      <button class="icon-btn" onclick="logOut()" aria-label="התנתק" title="התנתק">👤</button>
+      <button class="icon-btn" onclick="openSettings()" aria-label="הגדרות" title="הגדרות">⚙️</button>
     </div>
   </div>
   <div class="tabs" role="tablist" aria-label="קטגוריות מזון">
-    <button class="tab active all" role="tab" aria-selected="true" aria-controls="itemsContainer" onclick="setTab('all',this)">🏠 הכל <span class="tab-count" id="cnt-all">0</span></button>
-    <button class="tab fridge" role="tab" aria-selected="false" aria-controls="itemsContainer" onclick="setTab('fridge',this)">❄️ מקרר <span class="tab-count" id="cnt-fridge">0</span></button>
-    <button class="tab pantry" role="tab" aria-selected="false" aria-controls="itemsContainer" onclick="setTab('pantry',this)">🗄️ מזווה <span class="tab-count" id="cnt-pantry">0</span></button>
-    <button class="tab freezer" role="tab" aria-selected="false" aria-controls="itemsContainer" onclick="setTab('freezer',this)">🧊 מקפיא <span class="tab-count" id="cnt-freezer">0</span></button>
+    <button class="tab active all" role="tab" aria-selected="true" aria-controls="itemsContainer" onclick="setTab('all',this)"><span class="tab-emoji">🏠</span> הכל <span class="tab-count" id="cnt-all">0</span></button>
+    <button class="tab fridge" role="tab" aria-selected="false" aria-controls="itemsContainer" onclick="setTab('fridge',this)"><span class="tab-emoji">❄️</span> מקרר <span class="tab-count" id="cnt-fridge">0</span></button>
+    <button class="tab pantry" role="tab" aria-selected="false" aria-controls="itemsContainer" onclick="setTab('pantry',this)"><span class="tab-emoji">🗄️</span> מזווה <span class="tab-count" id="cnt-pantry">0</span></button>
+    <button class="tab freezer" role="tab" aria-selected="false" aria-controls="itemsContainer" onclick="setTab('freezer',this)"><span class="tab-emoji">🧊</span> מקפיא <span class="tab-count" id="cnt-freezer">0</span></button>
   </div>
 </div>
 
 <div class="content">
-  <div class="stats-bar">
-    <div class="stat-card"><div class="stat-value" id="stat-total" style="color:var(--accent)">0</div><div class="stat-label">סה"כ פריטים</div></div>
-    <div class="stat-card"><div class="stat-value" id="stat-expiring" style="color:var(--accent3)">0</div><div class="stat-label">פג בקרוב</div></div>
-    <div class="stat-card"><div class="stat-value" id="stat-expired" style="color:var(--accent2)">0</div><div class="stat-label">פג תוקף</div></div>
+  <div class="toolbar">
+    <div class="search-bar">
+      <span aria-hidden="true">🔍</span>
+      <input type="text" placeholder="חפש מוצר..." id="searchInput" oninput="renderItems()" aria-label="חיפוש מוצרים" autocomplete="off">
+    </div>
+    <select class="sort-select" id="sortSelect" onchange="setSort(this.value)" aria-label="מיון המוצרים">
+      <option value="expiry">לפי תפוגה</option>
+      <option value="name">לפי שם</option>
+      <option value="recent">חדשים קודם</option>
+      <option value="qty">לפי כמות</option>
+    </select>
+    <button class="icon-btn" id="viewToggle" onclick="toggleView()" aria-label="החלף לתצוגת כרטיסים" title="החלף תצוגה">▦</button>
   </div>
-  <div id="alertBanner" style="display:none" class="alert-banner" onclick="showAlerts()">
-    <div class="alert-icon">⚠️</div>
-    <div class="alert-text"><div class="alert-title" id="alertTitle"></div><div class="alert-sub">לחץ לפרטים</div></div>
-    <div>›</div>
-  </div>
-  <div class="search-bar">
-    <span aria-hidden="true">🔍</span>
-    <input type="text" placeholder="חפש מוצר..." id="searchInput" oninput="renderItems()" aria-label="חיפוש מוצרים" autocomplete="off">
+  <div class="filter-chips" id="filterChips">
+    <button class="chip expired" data-filter="expired" aria-pressed="false">פג תוקף <b id="stat-expired">0</b></button>
+    <button class="chip soon" data-filter="soon" aria-pressed="false">פג בקרוב <b id="stat-expiring">0</b></button>
+    <button class="chip low" data-filter="low" aria-pressed="false">מלאי נמוך <b id="stat-low">0</b></button>
+    <span class="chips-total" id="statSummary"></span>
   </div>
   <div id="itemsContainer" role="tabpanel" aria-label="רשימת מוצרים"></div>
 </div>
 
-<div class="fab-container">
-  <button class="fab secondary" onclick="openManualAdd()" aria-label="הוספה ידנית"><span class="fab-icon">✏️</span> ידני</button>
-  <button class="fab secondary" onclick="openReceiptScan()" aria-label="סריקת קבלה"><span class="fab-icon">🧾</span> קבלה</button>
-  <button class="fab secondary" onclick="openProduceCatalog()" aria-label="תוצרת טרייה"><span class="fab-icon">🥬</span> תוצרת</button>
-  <button class="fab" onclick="openScanner()" aria-label="סריקת ברקוד"><span class="fab-icon">📷</span> סרוק</button>
+<div class="add-menu-backdrop" id="addMenuBackdrop" onclick="closeAddMenu()"></div>
+<div class="add-menu" id="addMenu" role="menu" aria-label="הוספת מוצר">
+  <button role="menuitem" onclick="addMenuPick(openScanner)"><span>📷</span> סרוק ברקוד</button>
+  <button role="menuitem" onclick="addMenuPick(openReceiptScan)"><span>🧾</span> סרוק קבלה</button>
+  <button role="menuitem" onclick="addMenuPick(openProduceCatalog)"><span>🥬</span> תוצרת טרייה</button>
+  <button role="menuitem" onclick="addMenuPick(openManualAdd)"><span>✏️</span> הוספה ידנית</button>
 </div>
+<button class="fab-add" id="fabAdd" onclick="toggleAddMenu()" aria-label="הוסף מוצר" aria-haspopup="menu" aria-expanded="false">+</button>
+</div>
+
+<!-- ===== SETTINGS OVERLAY ===== -->
+<div class="overlay" id="settingsOverlay">
+  <div class="sheet" role="dialog" aria-label="הגדרות">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">⚙️ הגדרות</div>
+    <div class="settings-row"><label>👤 <span id="userGreeting"></span></label><button class="settings-link danger" onclick="closeOverlay('settingsOverlay');logOut()">התנתק</button></div>
+    <div class="settings-row"><label id="themeToggleLabel">🌓 מצב בהיר</label><button class="toggle" id="themeToggle" role="switch" aria-checked="false" aria-labelledby="themeToggleLabel" onclick="toggleTheme()"></button></div>
+    <div class="settings-row"><label>🏠 משק בית, שיתוף ומפתח AI</label><button class="settings-link" onclick="closeOverlay('settingsOverlay');openHousehold()">פתח</button></div>
+    <div class="settings-row"><label>✨ מה חדש</label><span class="version-badge" id="versionBadge" onclick="showWhatsNewManual()" title="מה חדש?">v2.8 ✨</span></div>
+    <button data-autofocus onclick="closeOverlay('settingsOverlay')" style="width:100%;margin-top:14px;height:44px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);color:var(--text-muted);font-family:Heebo,sans-serif;font-size:14px;cursor:pointer;">סגור</button>
+  </div>
 </div>
 
 <!-- ===== SCANNER OVERLAY ===== -->
@@ -862,8 +955,41 @@ body::before {
     <div style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:-8px;margin-bottom:12px;">כשהמלאי יורד מתחת למינימום, המוצר יתווסף לרשימת הקניות</div>
     <div class="detail-actions">
       <button class="detail-btn" onclick="closeOverlay('detailOverlay')">סגור</button>
+      <button class="detail-btn" onclick="openEditItem()">✏️ ערוך</button>
       <button class="detail-btn danger" onclick="deleteItem()">🗑️ מחק</button>
     </div>
+  </div>
+</div>
+
+<!-- ===== EDIT ITEM OVERLAY ===== -->
+<div class="overlay" id="editItemOverlay" style="z-index:350;">
+  <div class="sheet" role="dialog" aria-label="עריכת מוצר">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">✏️ עריכת מוצר</div>
+    <div class="form-group"><label class="form-label" for="editName">שם המוצר *</label><input type="text" class="form-input" id="editName" maxlength="100" required></div>
+    <div class="form-group">
+      <label class="form-label" for="editExpiry">תאריך תפוגה</label>
+      <div class="expiry-quick">
+        <button onclick="setEditExpiry(3,this)">3 ימים</button>
+        <button onclick="setEditExpiry(7,this)">שבוע</button>
+        <button onclick="setEditExpiry(14,this)">שבועיים</button>
+        <button onclick="setEditExpiry(30,this)">חודש</button>
+        <button onclick="setEditExpiry(90,this)">3 חודשים</button>
+        <button onclick="setEditExpiry(365,this)">שנה</button>
+        <button onclick="setEditExpiry(null,this)">ללא תאריך</button>
+      </div>
+      <input type="date" class="form-input" id="editExpiry">
+    </div>
+    <div class="form-group">
+      <label class="form-label">מיקום</label>
+      <div class="cat-btns">
+        <button class="cat-btn fridge" onclick="selectCat('fridge',this)"><span class="cat-icon">❄️</span> מקרר</button>
+        <button class="cat-btn pantry" onclick="selectCat('pantry',this)"><span class="cat-icon">🗄️</span> מזווה</button>
+        <button class="cat-btn freezer" onclick="selectCat('freezer',this)"><span class="cat-icon">🧊</span> מקפיא</button>
+      </div>
+    </div>
+    <button class="submit-btn add" onclick="saveEditItem()">✅ שמור שינויים</button>
+    <button onclick="closeOverlay('editItemOverlay')" style="width:100%;margin-top:8px;height:44px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);color:var(--text-muted);font-family:Heebo,sans-serif;font-size:14px;cursor:pointer;">ביטול</button>
   </div>
 </div>
 
@@ -882,10 +1008,15 @@ body::before {
   <div class="sheet" role="dialog" aria-label="רשימת קניות">
     <div class="sheet-handle"></div>
     <div class="sheet-title">🛒 רשימת קניות</div>
+    <div class="shopping-add">
+      <input type="text" class="form-input" id="shoppingAddInput" placeholder="הוסף פריט לרשימה" maxlength="100" autocomplete="off" aria-label="פריט חדש לרשימת הקניות">
+      <button onclick="shoppingAddManual()" aria-label="הוסף לרשימה">+</button>
+    </div>
     <div id="shoppingContent"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;">
-      <button onclick="shareShoppingList()" style="height:44px;border-radius:12px;background:var(--accent);border:none;color:#0f1923;font-family:Heebo,sans-serif;font-size:14px;font-weight:700;cursor:pointer;">📤 שתף</button>
-      <button onclick="closeOverlay('shoppingOverlay')" style="height:44px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:Heebo,sans-serif;font-size:14px;cursor:pointer;">סגור</button>
+    <button class="submit-btn add" id="shoppingCheckoutBtn" style="display:none;margin-top:14px;" onclick="shoppingCheckout()"></button>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+      <button onclick="shareShoppingList()" style="height:44px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:Heebo,sans-serif;font-size:14px;font-weight:700;cursor:pointer;">📤 שתף</button>
+      <button data-autofocus onclick="closeOverlay('shoppingOverlay')" style="height:44px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:Heebo,sans-serif;font-size:14px;cursor:pointer;">סגור</button>
     </div>
   </div>
 </div>
@@ -1053,7 +1184,7 @@ body::before {
 
 <script>
 // ================================================================
-//  המזווה שלי v2.7 — Produce & AI
+//  המזווה שלי v2.8
 // ================================================================
 
 // ================================================================
@@ -1209,7 +1340,12 @@ var State = {
   lastScanTime: 0,
   undoAction: null,
   undoTimeout: null,
-  isLoading: true
+  isLoading: true,
+  shopping: [],
+  unsubShopping: null,
+  filter: null,                          // null | 'expired' | 'soon' | 'low'
+  sort: safeGet('sort') || 'expiry',     // 'expiry' | 'name' | 'recent' | 'qty'
+  view: safeGet('view') || 'list'        // 'list' | 'grid'
 };
 
 var SCAN_COOLDOWN = 2000; // Minimum ms between barcode scans (also acts as API rate limit)
@@ -1358,6 +1494,8 @@ auth.onAuthStateChanged(function(user) {
     if (safeGet('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
   } else {
     if (State.unsubscribe) { State.unsubscribe(); State.unsubscribe = null; }
+    if (State.unsubShopping) { State.unsubShopping(); State.unsubShopping = null; }
+    State.shopping = [];
     State.items = [];
     State.householdId = null;
     document.getElementById('loginScreen').style.display = 'flex';
@@ -1661,6 +1799,7 @@ function removeMember(uid) {
 
 function subscribeToItems() {
   if (State.unsubscribe) State.unsubscribe();
+  subscribeToShopping();
   updateSyncStatus('syncing');
   State.unsubscribe = getItemsRef().onSnapshot(function(snapshot) {
     State.items = snapshot.docs.map(function(d) { return Object.assign({ id: d.id }, d.data()); });
@@ -1723,6 +1862,7 @@ function toggleTheme() {
     document.documentElement.setAttribute('data-theme', 'light');
     safeSet('theme', 'light');
   }
+  syncThemeToggle();
 }
 
 // ===== EXPIRY HELPERS =====
@@ -1776,84 +1916,161 @@ function showSkeletons() {
 }
 
 // ===== RENDER (Split Architecture) =====
-function renderItems() {
-  var search = (document.getElementById('searchInput').value || '').toLowerCase();
-  var filtered = State.items.filter(function(it) {
-    return (State.currentTab === 'all' || it.category === State.currentTab) && it.name.toLowerCase().indexOf(search) !== -1;
-  });
-  renderStats();
-  renderAlertBanner();
-  renderItemsList(filtered, search);
+function itemStatus(it) {
+  var d = daysUntilExpiry(it.expiry);
+  return {
+    expired: d !== null && d < 0,
+    soon: d !== null && d >= 0 && d <= 3,
+    low: (it.minQty || 0) > 0 && it.qty <= it.minQty
+  };
 }
 
-function renderStats() {
-  var items = State.items;
-  var expiring = 0, expired = 0, totalQty = 0;
-  var counts = { fridge: 0, pantry: 0, freezer: 0 };
+function sortItems(list) {
+  var sorted = list.slice();
+  var byName = function(a, b) { return a.name.localeCompare(b.name, 'he'); };
+  if (State.sort === 'name') {
+    sorted.sort(byName);
+  } else if (State.sort === 'qty') {
+    sorted.sort(function(a, b) { return ((a.qty || 0) - (b.qty || 0)) || byName(a, b); });
+  } else if (State.sort === 'recent') {
+    sorted.sort(function(a, b) { return String(b.addedAt || '').localeCompare(String(a.addedAt || '')) || byName(a, b); });
+  } else {
+    // Soonest expiry first; products without a date go last
+    var time = function(it) { var t = it.expiry ? new Date(it.expiry).getTime() : NaN; return isNaN(t) ? null : t; };
+    sorted.sort(function(a, b) {
+      var ta = time(a), tb = time(b);
+      if (ta === null && tb === null) return byName(a, b);
+      if (ta === null) return 1;
+      if (tb === null) return -1;
+      return (ta - tb) || byName(a, b);
+    });
+  }
+  return sorted;
+}
 
-  // Single pass O(n)
-  items.forEach(function(it) {
-    totalQty += (it.qty || 0);
-    if (counts.hasOwnProperty(it.category)) counts[it.category]++;
-    var d = daysUntilExpiry(it.expiry);
-    if (d !== null) {
-      if (d < 0) expired++;
-      else if (d <= 3) expiring++;
-    }
+function renderItems() {
+  var search = (document.getElementById('searchInput').value || '').toLowerCase();
+  var inTab = State.items.filter(function(it) { return State.currentTab === 'all' || it.category === State.currentTab; });
+  renderStats(inTab);
+  var filtered = inTab.filter(function(it) {
+    return it.name.toLowerCase().indexOf(search) !== -1 && (!State.filter || itemStatus(it)[State.filter]);
   });
+  renderAlertBanner();
+  renderItemsList(sortItems(filtered), search);
+  refreshShoppingUI();
+}
 
-  document.getElementById('stat-total').textContent = totalQty;
-  document.getElementById('stat-expiring').textContent = expiring;
-  document.getElementById('stat-expired').textContent = expired;
-  document.getElementById('cnt-all').textContent = items.length;
+// Tab counters cover the whole inventory; the filter chips count the open tab
+function renderStats(inTab) {
+  var counts = { fridge: 0, pantry: 0, freezer: 0 };
+  State.items.forEach(function(it) { if (counts.hasOwnProperty(it.category)) counts[it.category]++; });
+  document.getElementById('cnt-all').textContent = State.items.length;
   document.getElementById('cnt-fridge').textContent = counts.fridge;
   document.getElementById('cnt-pantry').textContent = counts.pantry;
   document.getElementById('cnt-freezer').textContent = counts.freezer;
+
+  var n = { expired: 0, soon: 0, low: 0 }, totalQty = 0;
+  inTab.forEach(function(it) {
+    totalQty += (it.qty || 0);
+    var st = itemStatus(it);
+    if (st.expired) n.expired++;
+    if (st.soon) n.soon++;
+    if (st.low) n.low++;
+  });
+  // A filter with nothing left to show switches itself off
+  if (State.filter && n[State.filter] === 0) State.filter = null;
+
+  document.getElementById('stat-expired').textContent = n.expired;
+  document.getElementById('stat-expiring').textContent = n.soon;
+  document.getElementById('stat-low').textContent = n.low;
+  document.querySelectorAll('#filterChips .chip').forEach(function(chip) {
+    var key = chip.dataset.filter;
+    chip.classList.toggle('zero', n[key] === 0);
+    chip.classList.toggle('active', State.filter === key);
+    chip.setAttribute('aria-pressed', State.filter === key ? 'true' : 'false');
+  });
+  document.getElementById('statSummary').textContent = inTab.length + ' מוצרים · ' + totalQty + ' יחידות';
 }
 
+// The banner itself was replaced by the filter chips; this keeps the bell badge up to date
 function renderAlertBanner() {
-  var expiring = 0, expired = 0, lowStock = 0;
+  var total = 0;
   State.items.forEach(function(it) {
-    var d = daysUntilExpiry(it.expiry);
-    if (d !== null && d < 0) expired++;
-    else if (d !== null && d >= 0 && d <= 3) expiring++;
-    if ((it.minQty || 0) > 0 && it.qty <= it.minQty) lowStock++;
+    var st = itemStatus(it);
+    if (st.expired || st.soon) total++;
+    if (st.low) total++;
   });
-
-  var total = expired + expiring + lowStock;
   var badge = document.getElementById('alertBadge');
-  var banner = document.getElementById('alertBanner');
-  if (total > 0) {
-    badge.style.display = 'flex'; badge.textContent = total;
-    banner.style.display = 'flex';
-    document.getElementById('alertTitle').textContent = expired + ' פגו, ' + expiring + ' בקרוב, ' + lowStock + ' מלאי נמוך';
-  } else {
-    badge.style.display = 'none'; banner.style.display = 'none';
-  }
+  badge.style.display = total > 0 ? 'flex' : 'none';
+  badge.textContent = total > 99 ? '99+' : total;
 }
 
 function renderItemsList(filtered, search) {
   var container = document.getElementById('itemsContainer');
   if (filtered.length === 0 && !State.isLoading) {
-    container.innerHTML = '<div class="empty-state"><div class="empty-icon">' + (search ? '🔍' : '🛒') + '</div><h3>' + (search ? 'לא נמצאו מוצרים' : 'המלאי ריק') + '</h3><p>' + (search ? 'נסה חיפוש אחר' : 'לחץ על סרוק או ידני להוספה') + '</p></div>';
+    var icon = '🛒', title = 'המלאי ריק', sub = 'לחץ על + כדי להוסיף מוצר ראשון';
+    if (search) { icon = '🔍'; title = 'לא נמצאו מוצרים'; sub = 'נסה חיפוש אחר'; }
+    else if (State.filter) { icon = '✅'; title = 'אין מוצרים בסינון הזה'; sub = ''; }
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon">' + icon + '</div><h3>' + title + '</h3><p>' + sub + '</p></div>';
     return;
   }
 
+  var grid = State.view === 'grid';
+  var group = function(items) {
+    return '<div class="' + (grid ? 'items-grid' : 'items-list') + '">'
+      + items.map(grid ? buildCardHTML : buildRowHTML).join('') + '</div>';
+  };
+
   var html = '';
-  if (State.currentTab === 'all') {
-    ['fridge','pantry','freezer'].forEach(function(cat) {
-      var catItems = filtered.filter(function(i) { return i.category === cat; });
-      if (!catItems.length) return;
-      html += '<div class="section-title">' + sanitize(CAT_LABELS[cat]) + '</div><div class="items-grid">';
-      catItems.forEach(function(item) { html += buildCardHTML(item); });
-      html += '</div>';
+  if (State.sort === 'expiry' && !State.filter && !search) {
+    // Default view: whatever needs attention first, then everything else
+    var attention = [], rest = [];
+    filtered.forEach(function(it) {
+      var st = itemStatus(it);
+      (st.expired || st.soon || st.low ? attention : rest).push(it);
     });
+    if (attention.length) html += '<div class="section-title">דורש טיפול</div>' + group(attention);
+    if (rest.length) html += (attention.length ? '<div class="section-title">שאר המלאי</div>' : '') + group(rest);
   } else {
-    html = '<div class="items-grid">';
-    filtered.forEach(function(item) { html += buildCardHTML(item); });
-    html += '</div>';
+    html = group(filtered);
   }
   container.innerHTML = html;
+}
+
+function rowExpiryText(item) {
+  var d = daysUntilExpiry(item.expiry);
+  if (d === null) return null;
+  if (d < 0) return { text: 'פג תוקף', cls: 'sub-expired' };
+  if (d === 0) return { text: 'פג היום', cls: 'sub-soon' };
+  if (d === 1) return { text: 'פג מחר', cls: 'sub-soon' };
+  if (d <= 3) return { text: 'עוד ' + d + ' ימים', cls: 'sub-soon' };
+  if (d <= 7) return { text: 'עוד ' + d + ' ימים', cls: '' };
+  return { text: formatDate(item.expiry), cls: '' };
+}
+
+function buildRowHTML(item) {
+  var fallbackEmoji = item.emoji || getEmojiByName(item.name);
+  var safeImage = sanitizeImageUrl(item.image);
+  var thumb = safeImage
+    ? '<img src="' + sanitize(safeImage) + '" loading="lazy" decoding="async" alt="" class="item-img-loaded">'
+      + '<span class="item-emoji-fallback" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;">' + sanitize(fallbackEmoji) + '</span>'
+    : sanitize(fallbackEmoji);
+
+  var parts = [];
+  if (State.currentTab === 'all') parts.push(sanitize(CAT_LABELS[item.category] || ''));
+  var exp = rowExpiryText(item);
+  if (exp) parts.push('<span class="' + exp.cls + '">' + sanitize(exp.text) + '</span>');
+  if (itemStatus(item).low) parts.push('<span class="sub-low">מלאי נמוך</span>');
+
+  return '<div class="item-row" data-id="' + sanitize(item.id) + '">'
+    + '<div class="item-thumb">' + thumb + '</div>'
+    + '<div class="item-row-main"><div class="item-name">' + sanitize(item.name) + '</div>'
+    + '<div class="item-sub">' + parts.join(' · ') + '</div></div>'
+    + '<div class="item-qty">'
+    + '<button class="qty-btn qty-btn-minus" aria-label="הפחת כמות">−</button>'
+    + '<span class="qty-val">' + item.qty + '</span>'
+    + '<button class="qty-btn qty-btn-plus" aria-label="הוסף כמות">+</button>'
+    + '</div></div>';
 }
 
 function buildCardHTML(item) {
@@ -1878,9 +2095,76 @@ function buildCardHTML(item) {
     '</div></div></div></div>';
 }
 
+// ===== MAIN SCREEN CONTROLS: filter, sort, view, add menu, settings =====
+document.getElementById('filterChips').addEventListener('click', function(e) {
+  var chip = e.target.closest('.chip');
+  if (!chip || chip.classList.contains('zero')) return;
+  State.filter = State.filter === chip.dataset.filter ? null : chip.dataset.filter;
+  renderItems();
+});
+
+function setSort(value) {
+  State.sort = value;
+  safeSet('sort', value);
+  renderItems();
+}
+
+function syncViewToggle() {
+  var btn = document.getElementById('viewToggle');
+  var grid = State.view === 'grid';
+  btn.textContent = grid ? '☰' : '▦';
+  btn.setAttribute('aria-label', grid ? 'החלף לתצוגת רשימה' : 'החלף לתצוגת כרטיסים');
+}
+
+function toggleView() {
+  State.view = State.view === 'grid' ? 'list' : 'grid';
+  safeSet('view', State.view);
+  syncViewToggle();
+  renderItems();
+}
+
+function closeAddMenu() {
+  document.getElementById('addMenu').classList.remove('open');
+  document.getElementById('addMenuBackdrop').classList.remove('open');
+  var fab = document.getElementById('fabAdd');
+  fab.classList.remove('open');
+  fab.setAttribute('aria-expanded', 'false');
+}
+
+function toggleAddMenu() {
+  var menu = document.getElementById('addMenu');
+  if (menu.classList.contains('open')) { closeAddMenu(); return; }
+  menu.classList.add('open');
+  document.getElementById('addMenuBackdrop').classList.add('open');
+  var fab = document.getElementById('fabAdd');
+  fab.classList.add('open');
+  fab.setAttribute('aria-expanded', 'true');
+}
+
+function addMenuPick(action) {
+  closeAddMenu();
+  action();
+}
+
+function syncThemeToggle() {
+  var light = document.documentElement.getAttribute('data-theme') === 'light';
+  var toggle = document.getElementById('themeToggle');
+  toggle.classList.toggle('on', light);
+  toggle.setAttribute('aria-checked', light ? 'true' : 'false');
+}
+
+function openSettings() {
+  syncThemeToggle();
+  openOverlay('settingsOverlay');
+}
+
+document.getElementById('sortSelect').value = State.sort;
+if (document.getElementById('sortSelect').value !== State.sort) { State.sort = 'expiry'; document.getElementById('sortSelect').value = 'expiry'; }
+syncViewToggle();
+
 // ===== EVENT DELEGATION =====
 document.getElementById('itemsContainer').addEventListener('click', function(e) {
-  var card = e.target.closest('.item-card');
+  var card = e.target.closest('.item-card, .item-row');
   if (!card) return;
   var id = card.dataset.id;
   if (e.target.closest('.qty-btn-minus')) { changeQty(id, -1); }
@@ -1935,9 +2219,21 @@ function changeQty(id, delta) {
   var newQty = Math.max(0, item.qty + delta);
   if (newQty === 0) {
     var itemCopy = Object.assign({}, item);
+    // A product the household tracks (has a minimum) goes to the shopping list when it runs out
+    var tracked = (item.minQty || 0) > 0;
+    var finishedId = 'fin_' + item.id;
     removeItemFromDB(id);
-    showToast('🗑️ ' + sanitize(item.name) + ' הוסר', 'warning', function() {
+    if (tracked) {
+      saveShoppingEntry({
+        id: finishedId, name: item.name, emoji: item.emoji || getEmojiByName(item.name),
+        qty: 1, checked: false, itemId: null, source: 'finished', reason: 'נגמר',
+        category: item.category || null, barcode: item.barcode || null, image: item.image || null,
+        minQty: item.minQty || 0, addedAt: new Date().toISOString()
+      });
+    }
+    showToast('🗑️ ' + item.name + (tracked ? ' נגמר ונוסף לרשימת הקניות' : ' הוסר'), 'warning', function() {
       saveItem(itemCopy);
+      if (tracked) removeShoppingEntry(finishedId);
     });
   } else {
     var updated = Object.assign({}, item, { qty: newQty });
@@ -1946,10 +2242,17 @@ function changeQty(id, delta) {
 }
 
 // ===== DETAIL =====
-function openDetail(id) {
-  State.detailItem = State.items.find(function(i) { return i.id === id; });
-  if (!State.detailItem) return;
-  var item = State.detailItem;
+// State.detailItem is a snapshot. Every Firestore update replaces the objects in
+// State.items, so always re-read the open item by id before using or changing it.
+function getDetailItem() {
+  if (!State.detailItem) return null;
+  var id = State.detailItem.id;
+  var fresh = State.items.find(function(i) { return i.id === id; });
+  if (fresh) State.detailItem = fresh;
+  return State.detailItem;
+}
+
+function renderDetail(item) {
   var imgEl = document.getElementById('detailImg');
   var safeImage = sanitizeImageUrl(item.image);
   if (safeImage) {
@@ -1963,14 +2266,22 @@ function openDetail(id) {
   document.getElementById('detailExpiry').textContent = formatDate(item.expiry) || '—';
   document.getElementById('detailBarcode').textContent = item.barcode || '—';
   document.getElementById('detailMinQty').textContent = item.minQty || 0;
+}
+
+function openDetail(id) {
+  State.detailItem = State.items.find(function(i) { return i.id === id; });
+  if (!State.detailItem) return;
+  renderDetail(State.detailItem);
   openOverlay('detailOverlay');
 }
 
 function changeDetailQty(delta) {
-  if (!State.detailItem) return;
-  var newQty = Math.max(0, State.detailItem.qty + delta);
-  changeQty(State.detailItem.id, delta);
+  var item = getDetailItem();
+  if (!item) return;
+  var newQty = Math.max(0, item.qty + delta);
+  changeQty(item.id, delta);
   if (newQty > 0) {
+    State.detailItem = Object.assign({}, item, { qty: newQty });
     document.getElementById('detailQty').textContent = newQty;
   } else {
     closeOverlay('detailOverlay');
@@ -1978,25 +2289,81 @@ function changeDetailQty(delta) {
 }
 
 function changeDetailMinQty(delta) {
-  if (!State.detailItem) return;
-  var newMin = Math.max(0, (State.detailItem.minQty || 0) + delta);
-  var updated = Object.assign({}, State.detailItem, { minQty: newMin });
+  var item = getDetailItem();
+  if (!item) return;
+  var newMin = Math.max(0, (item.minQty || 0) + delta);
+  var updated = Object.assign({}, item, { minQty: newMin });
+  State.detailItem = updated;
   document.getElementById('detailMinQty').textContent = newMin;
   saveItem(updated);
-  if (newMin > 0 && State.detailItem.qty <= newMin) {
-    showToast('⚠️ ' + sanitize(State.detailItem.name) + ' ייכנס לרשימת הקניות', 'warning');
+  if (newMin > 0 && item.qty <= newMin) {
+    showToast('⚠️ ' + item.name + ' ייכנס לרשימת הקניות', 'warning');
   }
 }
 
 function deleteItem() {
-  if (!State.detailItem) return;
-  var item = State.detailItem;
+  var item = getDetailItem();
+  if (!item) return;
   showConfirmDialog('למחוק את ' + item.name + '?', function() {
     var itemCopy = Object.assign({}, item);
     removeItemFromDB(item.id);
     closeOverlay('detailOverlay');
     showToast('🗑️ נמחק', 'warning', function() { saveItem(itemCopy); });
   }, 'כן, מחק');
+}
+
+// ===== EDIT EXISTING ITEM (name, expiry, location) =====
+function openEditItem() {
+  var item = getDetailItem();
+  if (!item) return;
+  document.getElementById('editName').value = item.name || '';
+  document.getElementById('editExpiry').value = item.expiry || '';
+  State.selectedCat = item.category || 'fridge';
+  document.querySelectorAll('#editItemOverlay .cat-btn').forEach(function(b) {
+    b.classList.toggle('selected', b.classList.contains(State.selectedCat));
+  });
+  document.querySelectorAll('#editItemOverlay .expiry-quick button').forEach(function(b) { b.classList.remove('selected'); });
+  openOverlay('editItemOverlay');
+}
+
+function setEditExpiry(days, btn) {
+  var input = document.getElementById('editExpiry');
+  if (days === null) {
+    input.value = '';
+  } else {
+    var date = new Date();
+    date.setDate(date.getDate() + days);
+    input.value = date.toISOString().split('T')[0];
+  }
+  if (btn) {
+    btn.parentElement.querySelectorAll('button').forEach(function(b) { b.classList.remove('selected'); });
+    btn.classList.add('selected');
+  }
+}
+
+function saveEditItem() {
+  var item = getDetailItem();
+  if (!item) return;
+  var name = validateItemName(document.getElementById('editName').value);
+  if (!name) { showToast('נא להכניס שם מוצר (עד 100 תווים)', 'error'); return; }
+  var rawExpiry = document.getElementById('editExpiry').value;
+  var expiry = validateExpiry(rawExpiry);
+  if (rawExpiry && !expiry) { showToast('תאריך התפוגה לא תקין', 'error'); return; }
+
+  var original = Object.assign({}, item);
+  var updated = Object.assign({}, item, { name: name, expiry: expiry, category: State.selectedCat });
+  // Follow the new name with the emoji only when the old emoji was an automatic one
+  if (name !== item.name && (!item.emoji || item.emoji === '🛒' || item.emoji === getEmojiByName(item.name))) {
+    updated.emoji = getEmojiByName(name);
+  }
+  saveItem(updated);
+  State.detailItem = updated;
+  renderDetail(updated);
+  closeOverlay('editItemOverlay');
+  showToast('✅ המוצר עודכן', 'success', function() {
+    saveItem(original);
+    if (State.detailItem && State.detailItem.id === original.id) { State.detailItem = original; renderDetail(original); }
+  });
 }
 
 // ===== ALERTS =====
@@ -2305,48 +2672,219 @@ function confirmManualAdd() {
 }
 
 // ===== SHOPPING LIST =====
-function showShoppingList() {
-  var expired = State.items.filter(function(it) { var d = daysUntilExpiry(it.expiry); return d !== null && d < 0; });
-  var lowStock = State.items.filter(function(i) { return (i.minQty || 0) > 0 && i.qty <= i.minQty; });
-  var zeroItems = State.items.filter(function(i) { return i.qty === 0; });
-  var needToBuy = [];
-  var seen = {};
-  [].concat(expired, lowStock, zeroItems).forEach(function(item) {
-    if (!seen[item.id]) { seen[item.id] = true; needToBuy.push(item); }
-  });
+// The list has two sources:
+//  1. Entries stored in Firestore (households/{id}/shoppingList) — added by hand, checked
+//     by someone, or left behind by a tracked product that ran out. Shared by the household.
+//  2. Suggestions computed from the inventory — expired or low-stock products that have no
+//     stored entry yet. A suggestion becomes a stored entry the first time someone touches it.
+function getShoppingRef() { return getHouseholdRef().collection('shoppingList'); }
 
+function subscribeToShopping() {
+  if (State.unsubShopping) State.unsubShopping();
+  State.shopping = [];
+  State.unsubShopping = getShoppingRef().onSnapshot(function(snapshot) {
+    State.shopping = snapshot.docs.map(function(d) { return Object.assign({ id: d.id }, d.data()); });
+    refreshShoppingUI();
+  }, function(err) {
+    console.error('Shopping list sync failed:', err);
+    showToast('שגיאת סנכרון רשימת קניות: ' + err.code, 'error');
+  });
+}
+
+function saveShoppingEntry(entry) {
+  if (!State.currentUser) return Promise.resolve();
+  return getShoppingRef().doc(entry.id).set(entry).catch(function(err) {
+    console.error('Shopping save failed:', err);
+    showToast('⚠️ השמירה נכשלה — נסה שוב', 'error');
+  });
+}
+
+function removeShoppingEntry(id) {
+  if (!State.currentUser) return Promise.resolve();
+  return getShoppingRef().doc(id).delete().catch(function(err) {
+    console.error('Shopping delete failed:', err);
+    showToast('⚠️ המחיקה נכשלה — נסה שוב', 'error');
+  });
+}
+
+function restockReason(item) {
+  var d = daysUntilExpiry(item.expiry);
+  if (d !== null && d < 0) return 'פג תוקף';
+  if ((item.minQty || 0) > 0 && item.qty <= item.minQty) return 'מלאי נמוך: ' + item.qty;
+  return '';
+}
+
+function buildShoppingRows() {
+  var rows = [];
+  var linked = {};
+  State.shopping.forEach(function(e) {
+    var item = e.itemId ? State.items.find(function(i) { return i.id === e.itemId; }) : null;
+    var note = item ? restockReason(item) : (e.reason || '');
+    if (e.itemId) linked[e.itemId] = true;
+    // A suggestion that was touched and is no longer needed (stock was refilled) drops out
+    if (e.source === 'auto' && item && !note && !e.checked) return;
+    rows.push({
+      id: e.id, stored: true, name: item ? item.name : e.name,
+      emoji: (item && (item.emoji || getEmojiByName(item.name))) || e.emoji || getEmojiByName(e.name),
+      qty: e.qty || 1, checked: !!e.checked, itemId: e.itemId || null, source: e.source || 'manual',
+      note: note, category: e.category || null, barcode: e.barcode || null, image: e.image || null,
+      minQty: e.minQty || 0, addedAt: e.addedAt || '',
+      removable: !(item && note)
+    });
+  });
+  State.items.forEach(function(item) {
+    var note = restockReason(item);
+    if (!note || linked[item.id]) return;
+    rows.push({
+      id: 'auto_' + item.id, stored: false, name: item.name,
+      emoji: item.emoji || getEmojiByName(item.name),
+      qty: 1, checked: false, itemId: item.id, source: 'auto',
+      note: note, category: null, barcode: null, image: null, minQty: 0, addedAt: '',
+      removable: false
+    });
+  });
+  rows.sort(function(a, b) {
+    if (a.checked !== b.checked) return a.checked ? 1 : -1;
+    return a.name.localeCompare(b.name, 'he');
+  });
+  return rows;
+}
+
+function shoppingEntryFromRow(row, changes) {
+  var entry = {
+    id: row.id, name: row.name, emoji: row.emoji || null, qty: row.qty || 1, checked: !!row.checked,
+    itemId: row.itemId || null, source: row.source || 'manual',
+    reason: row.source === 'finished' ? 'נגמר' : '',
+    category: row.category || null, barcode: row.barcode || null, image: row.image || null,
+    minQty: row.minQty || 0, addedAt: row.addedAt || new Date().toISOString()
+  };
+  Object.keys(changes || {}).forEach(function(k) { entry[k] = changes[k]; });
+  return entry;
+}
+
+function findShoppingRow(id) {
+  return buildShoppingRows().find(function(r) { return r.id === id; });
+}
+
+function renderShoppingBadge() {
+  var badge = document.getElementById('shoppingBadge');
+  if (!badge) return;
+  var open = buildShoppingRows().filter(function(r) { return !r.checked; }).length;
+  badge.style.display = open > 0 ? 'flex' : 'none';
+  badge.textContent = open > 99 ? '99+' : open;
+}
+
+function refreshShoppingUI() {
+  renderShoppingBadge();
+  if (document.getElementById('shoppingOverlay').classList.contains('open')) renderShoppingList();
+}
+
+function renderShoppingList() {
+  var rows = buildShoppingRows();
   var html = '';
-  if (!needToBuy.length) {
-    html = '<div style="text-align:center;padding:30px;color:var(--text-muted)"><div style="font-size:48px;margin-bottom:12px;">✅</div><div style="font-size:16px;font-weight:700;">המלאי מלא!</div><div style="font-size:13px;margin-top:8px;">אין צורך בקניות כרגע</div></div>';
+  if (!rows.length) {
+    html = '<div style="text-align:center;padding:26px 10px;color:var(--text-muted)"><div style="font-size:44px;margin-bottom:10px;">✅</div>'
+      + '<div style="font-size:16px;font-weight:700;">הרשימה ריקה</div>'
+      + '<div style="font-size:13px;margin-top:8px;">מוצרים שפג תוקפם או שהמלאי שלהם נמוך יופיעו כאן אוטומטית.</div></div>';
   } else {
-    needToBuy.forEach(function(item) {
-      var reason = '';
-      var d = daysUntilExpiry(item.expiry);
-      if (d !== null && d < 0) reason = '(פג תוקף)';
-      else if (item.qty === 0) reason = '(נגמר)';
-      else if ((item.minQty || 0) > 0 && item.qty <= item.minQty) reason = '(מלאי נמוך: ' + item.qty + ')';
-      html += '<div class="shopping-item"><button class="shopping-item-check" onclick="toggleShoppingCheck(this)" aria-label="סמן כנרכש"></button>' +
-        '<span class="shopping-item-name">' + (item.emoji || getEmojiByName(item.name)) + ' ' + sanitize(item.name) + '</span>' +
-        '<span style="font-size:11px;color:var(--text-muted)">' + sanitize(reason) + '</span></div>';
+    rows.forEach(function(row) {
+      html += '<div class="shopping-item" data-id="' + sanitize(row.id) + '">'
+        + '<button class="shopping-item-check' + (row.checked ? ' checked' : '') + '" aria-label="סמן כנרכש" aria-pressed="' + (row.checked ? 'true' : 'false') + '">' + (row.checked ? '✓' : '') + '</button>'
+        + '<div class="shopping-item-name' + (row.checked ? ' checked-text' : '') + '">' + sanitize(row.emoji) + ' ' + sanitize(row.name)
+        + (row.note ? '<div class="shopping-item-note">' + sanitize(row.note) + '</div>' : '') + '</div>'
+        + '<div class="shopping-qty"><button class="shopping-qty-btn" data-d="-1" aria-label="הפחת כמות">−</button>'
+        + '<span>' + row.qty + '</span>'
+        + '<button class="shopping-qty-btn" data-d="1" aria-label="הוסף כמות">+</button></div>'
+        + (row.removable ? '<button class="shopping-remove" aria-label="הסר מהרשימה">✕</button>' : '<span class="shopping-remove-spacer"></span>')
+        + '</div>';
     });
   }
   document.getElementById('shoppingContent').innerHTML = html;
+
+  var checked = rows.filter(function(r) { return r.checked; }).length;
+  var btn = document.getElementById('shoppingCheckoutBtn');
+  btn.style.display = checked > 0 ? 'block' : 'none';
+  btn.textContent = '✅ קניתי — העבר ' + checked + ' למלאי';
+}
+
+function showShoppingList() {
+  document.getElementById('shoppingAddInput').value = '';
+  renderShoppingList();
   openOverlay('shoppingOverlay');
 }
 
-function toggleShoppingCheck(btn) {
-  btn.classList.toggle('checked');
-  btn.textContent = btn.classList.contains('checked') ? '✓' : '';
-  var nameEl = btn.nextElementSibling;
-  nameEl.classList.toggle('checked-text');
+function shoppingToggle(id) {
+  var row = findShoppingRow(id);
+  if (!row) return;
+  saveShoppingEntry(shoppingEntryFromRow(row, { checked: !row.checked }));
+}
+
+function shoppingChangeQty(id, delta) {
+  var row = findShoppingRow(id);
+  if (!row) return;
+  var qty = Math.min(99, Math.max(1, (row.qty || 1) + delta));
+  if (qty === row.qty) return;
+  saveShoppingEntry(shoppingEntryFromRow(row, { qty: qty }));
+}
+
+function shoppingRemove(id) {
+  var row = findShoppingRow(id);
+  if (!row || !row.stored) return;
+  var entry = shoppingEntryFromRow(row);
+  removeShoppingEntry(id);
+  showToast('🗑️ ' + row.name + ' הוסר מהרשימה', 'warning', function() { saveShoppingEntry(entry); });
+}
+
+function shoppingAddManual() {
+  var input = document.getElementById('shoppingAddInput');
+  var name = validateItemName(input.value);
+  if (!name) { showToast('נא להכניס שם פריט', 'error'); return; }
+  var lower = name.toLowerCase();
+  var exists = buildShoppingRows().some(function(r) { return r.name.toLowerCase() === lower; });
+  if (exists) { showToast(name + ' כבר ברשימה', 'warning'); return; }
+  // If the product is already in the inventory, buying it tops up that same product
+  var item = State.items.find(function(i) { return i.name.toLowerCase() === lower; });
+  saveShoppingEntry({
+    id: generateId(), name: name, emoji: (item && item.emoji) || getEmojiByName(name),
+    qty: 1, checked: false, itemId: item ? item.id : null, source: 'manual', reason: '',
+    category: null, barcode: null, image: null, minQty: 0, addedAt: new Date().toISOString()
+  });
+  input.value = '';
+  input.focus();
+}
+
+// "I bought these": every checked row goes into the inventory and leaves the list
+function shoppingCheckout() {
+  var rows = buildShoppingRows().filter(function(r) { return r.checked; });
+  if (!rows.length) return;
+  rows.forEach(function(row) {
+    var qty = row.qty || 1;
+    var item = row.itemId ? State.items.find(function(i) { return i.id === row.itemId; }) : null;
+    if (item) {
+      var d = daysUntilExpiry(item.expiry);
+      // An expired product is replaced by the new purchase, so its old date no longer applies
+      var updated = (d !== null && d < 0)
+        ? Object.assign({}, item, { qty: qty, expiry: null })
+        : Object.assign({}, item, { qty: Math.min(9999, (item.qty || 0) + qty) });
+      saveItem(updated);
+    } else {
+      saveItem({
+        id: generateId(), barcode: row.barcode || null, name: row.name, qty: qty,
+        expiry: null, category: row.category || guessCategory(row.name),
+        image: row.image || null, emoji: row.emoji || getEmojiByName(row.name),
+        minQty: row.minQty || 0, addedAt: new Date().toISOString()
+      });
+    }
+    if (row.stored) removeShoppingEntry(row.id);
+  });
+  showToast('✅ ' + rows.length + ' מוצרים הועברו למלאי');
 }
 
 function shareShoppingList() {
-  var items = document.querySelectorAll('.shopping-item-name:not(.checked-text)');
-  if (!items.length) { showToast('אין פריטים לשיתוף', 'warning'); return; }
+  var rows = buildShoppingRows().filter(function(r) { return !r.checked; });
+  if (!rows.length) { showToast('אין פריטים לשיתוף', 'warning'); return; }
   var text = '🛒 רשימת קניות — המזווה שלי\n\n';
-  items.forEach(function(el) { text += '☐ ' + el.textContent.trim() + '\n'; });
-  text += '\n📱 נוצר באפליקציית המזווה שלי';
+  rows.forEach(function(r) { text += '☐ ' + r.name + (r.qty > 1 ? ' ×' + r.qty : '') + '\n'; });
   if (navigator.share) {
     navigator.share({ title: 'רשימת קניות', text: text }).catch(function() {});
   } else {
@@ -2354,8 +2892,22 @@ function shareShoppingList() {
   }
 }
 
+document.getElementById('shoppingContent').addEventListener('click', function(e) {
+  var rowEl = e.target.closest('.shopping-item');
+  if (!rowEl) return;
+  var id = rowEl.dataset.id;
+  var qtyBtn = e.target.closest('.shopping-qty-btn');
+  if (qtyBtn) shoppingChangeQty(id, parseInt(qtyBtn.dataset.d, 10));
+  else if (e.target.closest('.shopping-remove')) shoppingRemove(id);
+  else if (e.target.closest('.shopping-item-check') || e.target.closest('.shopping-item-name')) shoppingToggle(id);
+});
+
+document.getElementById('shoppingAddInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') { e.preventDefault(); shoppingAddManual(); }
+});
+
 // ===== WHAT'S NEW =====
-var APP_VERSION = '2.7';
+var APP_VERSION = '2.8';
 // Keep every on-screen version label in sync with APP_VERSION
 (function() {
   var lv = document.getElementById('loginVersion');
@@ -2364,6 +2916,13 @@ var APP_VERSION = '2.7';
   if (vb) vb.textContent = 'v' + APP_VERSION + ' ✨';
 })();
 var WHATS_NEW = {
+  '2.8': [
+    { icon: '✏️', title: 'עריכת מוצר', desc: 'אפשר לשנות שם, תאריך תפוגה ומיקום של מוצר קיים — בלי למחוק ולהוסיף מחדש' },
+    { icon: '🛒', title: 'רשימת קניות משותפת', desc: 'הוספת פריטים ידנית, סימון שנשמר ומסתנכרן עם כל בני הבית, וכפתור "קניתי" שמעביר למלאי' },
+    { icon: '📋', title: 'מסך ראשי חדש', desc: 'רשימה צפופה שמציגה יותר מוצרים, מיון לפי תפוגה, וסינון בלחיצה על פג תוקף / פג בקרוב / מלאי נמוך' },
+    { icon: '➕', title: 'כפתור הוספה אחד', desc: 'סריקה, קבלה, תוצרת והוספה ידנית — הכול בתפריט אחד' },
+    { icon: '📴', title: 'עובד בלי אינטרנט', desc: 'האפליקציה נטענת גם כשאין חיבור' },
+  ],
   '2.7': [
     { icon: '🧾', title: 'סריקת קבלה', desc: 'צלם קבלה מהסופר או העלה תמונה — AI מזהה את המוצרים ומוסיף למלאי' },
     { icon: '🤖', title: 'Gemini AI', desc: 'זיהוי חכם של מוצרים מקבלות בעברית — כולל כמויות' },
@@ -2471,7 +3030,8 @@ function openOverlay(id) {
   overlay.setAttribute('aria-modal', 'true');
   State._previousFocus = document.activeElement;
   setTimeout(function() {
-    var focusable = overlay.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    // data-autofocus lets a sheet avoid focusing a text field (which would pop the keyboard open)
+    var focusable = overlay.querySelector('[data-autofocus]') || overlay.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
     if (focusable) focusable.focus();
   }, 100);
 }
@@ -2495,8 +3055,11 @@ window.addEventListener('popstate', function() {
   // Always re-push so user can never accidentally leave
   history.pushState({ pantry: true }, '');
 
+  // The add menu is the topmost layer when it is open
+  if (document.getElementById('addMenu').classList.contains('open')) { closeAddMenu(); return; }
+
   // Try to close topmost open overlay
-  var overlayIds = ['householdOverlay','aiCameraOverlay','receiptOverlay','produceOverlay','whatsNewOverlay','shoppingOverlay',
+  var overlayIds = ['editItemOverlay','householdOverlay','aiCameraOverlay','receiptOverlay','produceOverlay','whatsNewOverlay','settingsOverlay','shoppingOverlay',
                     'alertsOverlay','detailOverlay','manualAddOverlay','scannerOverlay'];
   for (var i = 0; i < overlayIds.length; i++) {
     var el = document.getElementById(overlayIds[i]);
@@ -2524,7 +3087,8 @@ window.addEventListener('popstate', function() {
 // ===== KEYBOARD: Escape to close =====
 document.addEventListener('keydown', function(e) {
   if (e.key !== 'Escape') return;
-  var overlays = ['householdOverlay','aiCameraOverlay','receiptOverlay','produceOverlay','whatsNewOverlay','shoppingOverlay','alertsOverlay',
+  closeAddMenu();
+  var overlays = ['editItemOverlay','householdOverlay','aiCameraOverlay','receiptOverlay','produceOverlay','whatsNewOverlay','settingsOverlay','shoppingOverlay','alertsOverlay',
                   'detailOverlay','manualAddOverlay','scannerOverlay'];
   for (var i = 0; i < overlays.length; i++) {
     var el = document.getElementById(overlays[i]);
@@ -2574,7 +3138,7 @@ function showConfirmDialog(message, onConfirm, confirmText) {
 }
 
 // Close overlays on backdrop click
-['scannerOverlay','detailOverlay','alertsOverlay','shoppingOverlay','manualAddOverlay','produceOverlay','aiCameraOverlay','receiptOverlay','whatsNewOverlay','householdOverlay'].forEach(function(id) {
+['scannerOverlay','detailOverlay','editItemOverlay','settingsOverlay','alertsOverlay','shoppingOverlay','manualAddOverlay','produceOverlay','aiCameraOverlay','receiptOverlay','whatsNewOverlay','householdOverlay'].forEach(function(id) {
   document.getElementById(id).addEventListener('click', function(e) {
     if (e.target === this) {
       if (id === 'scannerOverlay') closeScanner();

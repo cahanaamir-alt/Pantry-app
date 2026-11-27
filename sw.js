@@ -1,7 +1,7 @@
-// Service Worker for "המזווה שלי" v2.7
+// Service Worker for "המזווה שלי" v2.8
 // Must sit next to index.html — it is registered from there as ./sw.js
 
-var CACHE_NAME = 'pantry-v2.7';
+var CACHE_NAME = 'pantry-v2.8';
 var PRECACHE = ['./'];
 
 // Third-party hosts that serve the app's static libraries and fonts.
