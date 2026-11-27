@@ -327,6 +327,14 @@ body::before {
   box-shadow: 0 4px 16px rgba(0,0,0,0.3);
 }
 .fab .fab-icon { font-size: 20px; }
+@media (max-width: 540px) {
+  .fab-container { left: 10px; right: 10px; transform: none; gap: 8px; }
+  .fab {
+    flex: 1 1 0; min-width: 0; height: 60px; padding: 0 4px;
+    flex-direction: column; justify-content: center; gap: 2px;
+    font-size: 12px; border-radius: 20px;
+  }
+}
 
 /* ===== OVERLAY / SHEET ===== */
 .overlay {
@@ -732,7 +740,7 @@ body::before {
     <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.07 5.07 0 0 1-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
     כניסה עם Google
   </button>
-  <div style="margin-top:32px;color:var(--text-muted);font-size:12px;">v2.6 • הנתונים מאובטחים ומסונכרנים בענן ☁️</div>
+  <div style="margin-top:32px;color:var(--text-muted);font-size:12px;"><span id="loginVersion">v2.7</span> • הנתונים מאובטחים ומסונכרנים בענן ☁️</div>
 </div>
 
 <!-- ===== MAIN APP ===== -->
@@ -740,7 +748,7 @@ body::before {
 
 <div class="header">
   <div class="header-top">
-    <div class="logo">המזווה <span>שלי</span> <span class="version-badge" id="versionBadge" onclick="showWhatsNewManual()" title="מה חדש?">v2.6 ✨</span></div>
+    <div class="logo">המזווה <span>שלי</span> <span class="version-badge" id="versionBadge" onclick="showWhatsNewManual()" title="מה חדש?">v2.7 ✨</span></div>
     <span id="userGreeting" style="font-size:12px;color:var(--text-muted);margin-right:auto;margin-left:8px;"></span>
     <span id="syncIndicator" class="sync-indicator" style="display:none"><span class="sync-dot" id="syncDot"></span><span id="syncLabel">מסונכרן</span></span>
     <div class="header-actions">
@@ -1045,7 +1053,7 @@ body::before {
 
 <script>
 // ================================================================
-//  המזווה שלי v2.4 — Produce & AI
+//  המזווה שלי v2.7 — Produce & AI
 // ================================================================
 
 // ================================================================
@@ -1223,7 +1231,8 @@ var EMOJI_MAP = [
   { words: ['ביצ', 'egg'], emoji: '🥚' },
   { words: ['מים', 'מיץ', 'קולה', 'בירה', 'יין', 'סודה', 'juice', 'water', 'beverage'], emoji: '🥤' },
   { words: ['שוקולד', 'עוגי', 'ופל', 'ביסקוויט', 'חטיף', 'chocolate'], emoji: '🍫' },
-  { words: ['אורז', 'פסטה', 'קמח', 'סוכר', 'מלח', 'שמן', 'rice', 'pasta'], emoji: '🌾' },
+  { words: ['אורז', 'פסטה', 'קמח', 'סוכר', 'מלח', 'rice', 'pasta'], emoji: '🌾' },
+  { words: ['שמן', 'oil'], emoji: '🧴' },
   { words: ['עגבני', 'מלפפ', 'חסה', 'גזר', 'ירק', 'בצל', 'תפוח אדמה', 'vegetable'], emoji: '🥬' },
   { words: ['תפוח', 'בננ', 'תות', 'ענב', 'אבוקדו', 'fruit'], emoji: '🍎' },
   { words: ['גלידה', 'קפוא', 'frozen', 'ice'], emoji: '🧊' },
@@ -1237,12 +1246,16 @@ var EMOJI_MAP = [
 function getEmojiByName(name) {
   if (!name) return '🛒';
   var lower = name.toLowerCase();
+  // The longest matching keyword wins, so "טונה בשמן" is a fish and not an oil.
+  // On a tie the earlier entry in EMOJI_MAP wins.
+  var best = '🛒', bestLen = 0;
   for (var i = 0; i < EMOJI_MAP.length; i++) {
     for (var j = 0; j < EMOJI_MAP[i].words.length; j++) {
-      if (lower.indexOf(EMOJI_MAP[i].words[j]) !== -1) return EMOJI_MAP[i].emoji;
+      var w = EMOJI_MAP[i].words[j];
+      if (w.length > bestLen && lower.indexOf(w) !== -1) { best = EMOJI_MAP[i].emoji; bestLen = w.length; }
     }
   }
-  return '🛒';
+  return best;
 }
 
 // ===== COMMON ISRAELI PRODUCTS (offline fallback) =====
@@ -1727,7 +1740,10 @@ function expiryLabel(dateStr) {
 
 function formatDate(dateStr) {
   if (!dateStr) return '—';
-  return new Date(dateStr).toLocaleDateString('he-IL', { day: 'numeric', month: 'short' });
+  var d = new Date(dateStr);
+  var opts = { day: 'numeric', month: 'short' };
+  if (d.getFullYear() !== new Date().getFullYear()) opts.year = '2-digit';
+  return d.toLocaleDateString('he-IL', opts);
 }
 
 var CAT_LABELS = { fridge: '❄️ מקרר', pantry: '🗄️ מזווה', freezer: '🧊 מקפיא' };
@@ -2340,6 +2356,13 @@ function shareShoppingList() {
 
 // ===== WHAT'S NEW =====
 var APP_VERSION = '2.7';
+// Keep every on-screen version label in sync with APP_VERSION
+(function() {
+  var lv = document.getElementById('loginVersion');
+  if (lv) lv.textContent = 'v' + APP_VERSION;
+  var vb = document.getElementById('versionBadge');
+  if (vb) vb.textContent = 'v' + APP_VERSION + ' ✨';
+})();
 var WHATS_NEW = {
   '2.7': [
     { icon: '🧾', title: 'סריקת קבלה', desc: 'צלם קבלה מהסופר או העלה תמונה — AI מזהה את המוצרים ומוסיף למלאי' },
@@ -3407,40 +3430,12 @@ function receiptReset() {
   if (textInput) textInput.value = '';
 }
 
-// ===== SERVICE WORKER REGISTRATION (inline — no external sw.js needed) =====
+// ===== SERVICE WORKER REGISTRATION =====
+// Registered from the real sw.js file — browsers refuse to register a worker from a blob: URL.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
-    var swCode = [
-      "var CACHE_NAME = 'pantry-v2.6';",
-      "var PRECACHE = ['./'];",
-      "self.addEventListener('install', function(e) {",
-      "  e.waitUntil(caches.open(CACHE_NAME).then(function(c) { return c.addAll(PRECACHE); }));",
-      "  self.skipWaiting();",
-      "});",
-      "self.addEventListener('activate', function(e) {",
-      "  e.waitUntil(caches.keys().then(function(names) {",
-      "    return Promise.all(names.filter(function(n) { return n !== CACHE_NAME; }).map(function(n) { return caches.delete(n); }));",
-      "  }));",
-      "  self.clients.claim();",
-      "});",
-      "self.addEventListener('fetch', function(e) {",
-      "  if (e.request.method !== 'GET') return;",
-      "  if (e.request.url.indexOf('firestore.googleapis.com') !== -1) return;",
-      "  if (e.request.url.indexOf('googleapis.com/identitytoolkit') !== -1) return;",
-      "  e.respondWith(fetch(e.request).then(function(r) {",
-      "    if (r && r.status === 200) {",
-      "      var rc = r.clone();",
-      "      caches.open(CACHE_NAME).then(function(c) { c.put(e.request, rc); });",
-      "    }",
-      "    return r;",
-      "  }).catch(function() { return caches.match(e.request); }));",
-      "});"
-    ].join('\n');
-    var blob = new Blob([swCode], { type: 'application/javascript' });
-    var swUrl = URL.createObjectURL(blob);
-    navigator.serviceWorker.register(swUrl, { scope: './' }).catch(function(err) {
-      console.warn('SW registration failed (inline):', err.message);
-      // Blob URL SW may fail due to scope restrictions — offline mode via Firestore persistence only
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function(err) {
+      console.warn('SW registration failed:', err.message);
     });
   });
 }

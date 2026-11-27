@@ -1,8 +1,17 @@
-// Service Worker for "המזווה שלי" v2.6
-// Place this file at the same level as index.html
+// Service Worker for "המזווה שלי" v2.7
+// Must sit next to index.html — it is registered from there as ./sw.js
 
-var CACHE_NAME = 'pantry-v2.6';
+var CACHE_NAME = 'pantry-v2.7';
 var PRECACHE = ['./'];
+
+// Third-party hosts that serve the app's static libraries and fonts.
+// Their responses are opaque (no CORS), so they are cached as-is.
+var STATIC_HOSTS = [
+  'www.gstatic.com',
+  'cdn.jsdelivr.net',
+  'fonts.googleapis.com',
+  'fonts.gstatic.com'
+];
 
 self.addEventListener('install', function(e) {
   e.waitUntil(caches.open(CACHE_NAME).then(function(c) { return c.addAll(PRECACHE); }));
@@ -18,17 +27,20 @@ self.addEventListener('activate', function(e) {
 
 self.addEventListener('fetch', function(e) {
   if (e.request.method !== 'GET') return;
-  // Don't cache Firestore or Auth requests
-  if (e.request.url.indexOf('firestore.googleapis.com') !== -1) return;
-  if (e.request.url.indexOf('googleapis.com/identitytoolkit') !== -1) return;
-  if (e.request.url.indexOf('securetoken.googleapis.com') !== -1) return;
+
+  var url = new URL(e.request.url);
+  var sameOrigin = url.origin === self.location.origin;
+  // Everything else (Firestore, Auth, Open Food Facts, Gemini...) goes straight to the network
+  if (!sameOrigin && STATIC_HOSTS.indexOf(url.hostname) === -1) return;
 
   // Network-first strategy with cache fallback
   e.respondWith(fetch(e.request).then(function(r) {
-    if (r && r.status === 200) {
+    if (r && (r.status === 200 || r.type === 'opaque')) {
       var rc = r.clone();
       caches.open(CACHE_NAME).then(function(c) { c.put(e.request, rc); });
     }
     return r;
-  }).catch(function() { return caches.match(e.request); }));
+  }).catch(function() {
+    return caches.match(e.request).then(function(cached) { return cached || Response.error(); });
+  }));
 });
